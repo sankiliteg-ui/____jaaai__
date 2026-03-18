@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Navratri 2026 – ANKKU DII</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { width:100%; height:100%; overflow:hidden; background:#080010; font-family:'Rajdhani',sans-serif; color:#fff; }
+
+#cv { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+
+.dots { position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:999; display:flex; flex-direction:column; gap:12px; }
+.dot { width:11px; height:11px; border-radius:50%; background:rgba(255,215,0,.25); border:2px solid #FFD700; cursor:pointer; transition:.3s; }
+.dot.on { background:#FFD700; box-shadow:0 0 14px #FFD700,0 0 28px #FF6B00; transform:scale(1.45); }
+
+.pg {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:20px 18px 90px;
+  overflow:hidden; z-index:1;
+  opacity:0; pointer-events:none;
+  transition:opacity .55s ease, transform .55s ease;
+  transform:translateY(40px); gap:13px;
+}
+.pg.active { opacity:1; pointer-events:all; transform:translateY(0); }
+
+.orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.17; pointer-events:none; animation:drift 12s ease-in-out infinite alternate; }
+@keyframes drift { 0%{transform:translate(0,0)} 100%{transform:translate(30px,40px)} }
+
+.ring { position:absolute; border-radius:50%; border:1.5px dashed rgba(255,215,0,.12); top:50%; left:50%; transform:translate(-50%,-50%); animation:spin 25s linear infinite; }
+.ring.r2 { width:420px;height:420px; animation-duration:35s; animation-direction:reverse; border-color:rgba(255,100,0,.08); }
+.ring.r3 { width:560px;height:560px; animation-duration:50s; border-color:rgba(220,20,60,.06); }
+@keyframes spin { to{transform:translate(-50%,-50%) rotate(360deg)} }
+
+/* PAGE 1 */
+.p1-tag { font-size:clamp(9px,2.5vw,12px); letter-spacing:6px; color:rgba(255,215,0,.75); text-transform:uppercase; animation:glow 2s ease-in-out infinite; }
+@keyframes glow { 0%,100%{text-shadow:0 0 10px rgba(255,215,0,.4)} 50%{text-shadow:0 0 30px #FFD700,0 0 60px #FF6B00} }
+
+.big-name {
+  font-family:'Cinzel Decorative',cursive; font-size:clamp(28px,11vw,76px); font-weight:900; line-height:1.05;
+  background:linear-gradient(135deg,#FFD700,#FF6B00,#FF1493,#9B1FE8,#FFD700); background-size:300%;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(0 6px 20px rgba(255,107,0,.65));
+  animation:gradShift 3.5s ease infinite, floatY 4s ease-in-out infinite;
+}
+@keyframes gradShift { 0%{background-position:0%} 50%{background-position:100%} 100%{background-position:0%} }
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.cd-label { font-size:clamp(9px,2.5vw,12px); letter-spacing:5px; color:rgba(255,165,0,.7); text-transform:uppercase; }
+
+.cd-wrap { display:flex; gap:clamp(6px,2.5vw,18px); justify-content:center; flex-wrap:wrap; }
+.cdb { perspective:600px; }
+.cdb-inner {
+  background:linear-gradient(145deg,rgba(255,107,0,.12),rgba(155,31,232,.12));
+  border:1px solid rgba(255,215,0,.3); border-radius:14px;
+  padding:clamp(10px,3vw,18px) clamp(12px,4vw,24px);
+  backdrop-filter:blur(10px); min-width:clamp(52px,14vw,84px);
+  box-shadow:0 6px 24px rgba(255,107,0,.18),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:blockF 3s ease-in-out infinite;
+}
+.cdb:nth-child(1) .cdb-inner{animation-delay:.0s}
+.cdb:nth-child(2) .cdb-inner{animation-delay:.25s}
+.cdb:nth-child(3) .cdb-inner{animation-delay:.5s}
+.cdb:nth-child(4) .cdb-inner{animation-delay:.75s}
+@keyframes blockF { 0%,100%{transform:translateY(0) rotateX(0)} 33%{transform:translateY(-7px) rotateX(5deg)} 66%{transform:translateY(4px) rotateX(-3deg)} }
+
+.cd-num { font-family:'Cinzel Decorative',cursive; font-size:clamp(24px,8vw,52px); font-weight:900; color:#FFD700; text-shadow:0 0 18px #FFD700; display:block; line-height:1; }
+.cd-unit { font-size:clamp(8px,2vw,11px); letter-spacing:3px; color:rgba(255,165,0,.75); text-transform:uppercase; margin-top:4px; display:block; }
+.cd-num.flip { animation:flipN .35s ease; }
+@keyframes flipN { 0%{transform:rotateX(0)} 50%{transform:rotateX(-80deg);opacity:.1} 100%{transform:rotateX(0);opacity:1} }
+
+.celeb { font-family:'Cinzel Decorative',cursive; font-size:clamp(16px,5vw,28px); color:#FFD700; display:none; animation:blkC .8s ease-in-out infinite; }
+@keyframes blkC { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.06)} }
+
+.date-badge {
+  display:inline-block; padding:8px 22px;
+  background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,107,0,.12));
+  border:1px solid rgba(255,215,0,.35); border-radius:50px;
+  font-size:clamp(10px,2.8vw,13px); letter-spacing:2px; color:#FFD700;
+  backdrop-filter:blur(8px); animation:badgeP 3s ease-in-out infinite;
+}
+@keyframes badgeP { 0%,100%{box-shadow:none} 50%{box-shadow:0 0 20px rgba(255,215,0,.3)} }
+
+.diya-row { display:flex; gap:clamp(10px,3vw,24px); justify-content:center; }
+.diya { display:flex; flex-direction:column; align-items:center; position:relative; }
+.flame { width:13px;height:20px; background:radial-gradient(ellipse at 50% 80%,#FFD700,#FF6B00,transparent); border-radius:50% 50% 40% 40%; filter:blur(1px); animation:flk .5s ease-in-out infinite alternate; }
+.diya-bowl { width:22px;height:9px; background:linear-gradient(180deg,#CC7722,#8B4513); border-radius:0 0 50% 50%; margin-top:2px; box-shadow:0 4px 10px rgba(255,107,0,.5); }
+@keyframes flk { 0%{transform:scaleX(1) rotate(-2deg)} 100%{transform:scaleX(.85) rotate(3deg)} }
+
+/* PAGE 2 */
+.mandala { position:absolute; width:min(460px,88vw);height:min(460px,88vw); top:50%;left:50%; transform:translate(-50%,-50%); opacity:.055; animation:spin 70s linear infinite; }
+
+.nav-badge { font-size:clamp(9px,2.5vw,12px); letter-spacing:7px; background:linear-gradient(90deg,#FF6B00,#FFD700,#DC143C); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; text-transform:uppercase; animation:shimmer 3s linear infinite; background-size:200%; }
+@keyframes shimmer { 0%{background-position:-200%} 100%{background-position:200%} }
+
+.wish-title { font-family:'Cinzel Decorative',cursive; font-size:clamp(28px,12vw,82px); font-weight:900; line-height:1; }
+.wish-title .l1 { display:block; background:linear-gradient(180deg,#FFE566,#FF6B00); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 5px 18px rgba(255,107,0,.7)); animation:tP 2.5s ease-in-out infinite; }
+.wish-title .l2 { display:block; background:linear-gradient(180deg,#FF69B4,#DC143C); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 5px 18px rgba(220,20,60,.7)); animation:tP 2.5s ease-in-out infinite .4s; }
+@keyframes tP { 0%,100%{filter:drop-shadow(0 5px 18px rgba(255,107,0,.7))} 50%{filter:drop-shadow(0 10px 36px rgba(255,215,0,.9))} }
+
+.dear { font-family:'Cinzel Decorative',cursive; font-size:clamp(13px,4.5vw,30px); animation:rainbow 4s linear infinite; letter-spacing:2px; }
+@keyframes rainbow {
+  0%{color:#FFD700;text-shadow:0 0 18px #FFD700} 20%{color:#FF6B00;text-shadow:0 0 18px #FF6B00}
+  40%{color:#DC143C;text-shadow:0 0 18px #DC143C} 60%{color:#FF1493;text-shadow:0 0 18px #FF1493}
+  80%{color:#9B1FE8;text-shadow:0 0 18px #9B1FE8} 100%{color:#FFD700;text-shadow:0 0 18px #FFD700}
+}
+
+.orbs-row { display:flex; gap:clamp(6px,2vw,12px); justify-content:center; flex-wrap:wrap; }
+.corb { width:clamp(28px,7.5vw,46px);height:clamp(28px,7.5vw,46px); border-radius:50%; animation:orbB 2s ease-in-out infinite; cursor:pointer; }
+.corb:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B6B,#8B0000);animation-delay:.0s}
+.corb:nth-child(2){background:radial-gradient(circle at 35% 35%,#7B68EE,#4B0082);animation-delay:.2s}
+.corb:nth-child(3){background:radial-gradient(circle at 35% 35%,#eee,#999);animation-delay:.4s}
+.corb:nth-child(4){background:radial-gradient(circle at 35% 35%,#FFA500,#FF4500);animation-delay:.6s}
+.corb:nth-child(5){background:radial-gradient(circle at 35% 35%,#90EE90,#228B22);animation-delay:.8s}
+.corb:nth-child(6){background:radial-gradient(circle at 35% 35%,#708090,#2F4F4F);animation-delay:1s}
+.corb:nth-child(7){background:radial-gradient(circle at 35% 35%,#FFD700,#B8860B);animation-delay:1.2s}
+.corb:nth-child(8){background:radial-gradient(circle at 35% 35%,#FF69B4,#C71585);animation-delay:1.4s}
+.corb:nth-child(9){background:radial-gradient(circle at 35% 35%,#7FFFD4,#20B2AA);animation-delay:1.6s}
+@keyframes orbB { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-9px) scale(1.1)} }
+
+.wish-card {
+  background:linear-gradient(135deg,rgba(255,107,0,.08),rgba(155,31,232,.08));
+  border:1px solid rgba(255,215,0,.2); border-radius:18px;
+  padding:16px 22px; max-width:480px; width:100%;
+  backdrop-filter:blur(12px);
+  box-shadow:0 16px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:cardF 5s ease-in-out infinite;
+}
+@keyframes cardF { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.wish-card p { font-size:clamp(12px,3.2vw,16px); line-height:1.85; color:rgba(255,240,200,.88); }
+.wish-card .hl { color:#FFD700; font-weight:700; font-family:'Cinzel Decorative',cursive; font-size:clamp(10px,2.5vw,13px); }
+
+/* PAGE 3 */
+.p3-sup { font-size:clamp(9px,2.2vw,11px); letter-spacing:9px; color:rgba(255,215,0,.55); text-transform:uppercase; animation:breathe 3s ease-in-out infinite; }
+@keyframes breathe { 0%,100%{opacity:.35} 50%{opacity:1} }
+
+.om { font-family:serif; font-size:clamp(34px,11vw,72px); background:linear-gradient(135deg,#FFD700,#FF6B00,#DC143C); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 4px 14px rgba(255,107,0,.6)); animation:omA 7s ease-in-out infinite; }
+@keyframes omA { 0%,100%{transform:rotate(-5deg) scale(1)} 50%{transform:rotate(5deg) scale(1.1)} }
+
+.stack-wrap { perspective:900px; }
+.stack-txt {
+  font-family:'Cinzel Decorative',cursive; font-size:clamp(22px,9vw,68px); font-weight:900; display:inline-block;
+  background:linear-gradient(135deg,#FFD700,#FF6B00,#DC143C,#FF1493,#9B1FE8,#FFD700); background-size:300%;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(0 7px 22px rgba(255,107,0,.8));
+  animation:spin3d 6s ease-in-out infinite, gradShift 4s linear infinite;
+}
+@keyframes spin3d { 0%,100%{transform:rotateY(0) rotateX(0)} 25%{transform:rotateY(14deg) rotateX(5deg)} 75%{transform:rotateY(-14deg) rotateX(5deg)} }
+
+.blink-row { display:flex; gap:clamp(2px,1.5vw,12px); justify-content:center; flex-wrap:wrap; perspective:700px; }
+.bl { font-family:'Cinzel Decorative',cursive; font-size:clamp(16px,5.5vw,44px); font-weight:900; display:inline-block; animation:blnk3d 1.3s ease-in-out infinite; }
+.bl:nth-child(1){color:#FF6B6B;text-shadow:0 0 18px #FF6B6B,2px 4px 0 #8B0000;animation-delay:.00s}
+.bl:nth-child(2){color:#FFD700;text-shadow:0 0 18px #FFD700,2px 4px 0 #8B7000;animation-delay:.10s}
+.bl:nth-child(3){color:#FF1493;text-shadow:0 0 18px #FF1493,2px 4px 0 #8B0057;animation-delay:.20s}
+.bl.sp{color:transparent;animation:none;width:clamp(6px,2vw,18px)}
+.bl:nth-child(5){color:#9B1FE8;text-shadow:0 0 18px #9B1FE8,2px 4px 0 #4B007A;animation-delay:.30s}
+.bl:nth-child(6){color:#FF6B00;text-shadow:0 0 18px #FF6B00,2px 4px 0 #8B3000;animation-delay:.40s}
+.bl:nth-child(7){color:#00CED1;text-shadow:0 0 18px #00CED1,2px 4px 0 #006066;animation-delay:.50s}
+.bl:nth-child(9){color:#ADFF2F;text-shadow:0 0 18px #ADFF2F,2px 4px 0 #4B6600;animation-delay:.60s}
+.bl:nth-child(10){color:#FF69B4;text-shadow:0 0 18px #FF69B4,2px 4px 0 #8B2857;animation-delay:.70s}
+.bl:nth-child(11){color:#FFD700;text-shadow:0 0 18px #FFD700,2px 4px 0 #8B7000;animation-delay:.80s}
+.bl:nth-child(12){color:#FF6B6B;text-shadow:0 0 18px #FF6B6B,2px 4px 0 #8B0000;animation-delay:.90s}
+.bl:nth-child(13){color:#9B1FE8;text-shadow:0 0 18px #9B1FE8,2px 4px 0 #4B007A;animation-delay:1.0s}
+@keyframes blnk3d {
+  0%,100%{opacity:1;transform:translateZ(0) rotateY(0) scale(1)}
+  30%{opacity:.15;transform:translateZ(-28px) rotateY(-18deg) scale(.88)}
+  60%{opacity:1;transform:translateZ(22px) rotateY(10deg) scale(1.15);filter:brightness(1.7)}
+  80%{transform:translateZ(5px) scale(1.03)}
+}
+
+.bless-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; max-width:400px; width:100%; }
+.bc { border-radius:14px; padding:14px 10px; text-align:center; border:1px solid; backdrop-filter:blur(8px); animation:bcF 3s ease-in-out infinite; }
+.bc:nth-child(1){background:rgba(255,107,0,.09);border-color:rgba(255,107,0,.28);animation-delay:.0s}
+.bc:nth-child(2){background:rgba(155,31,232,.09);border-color:rgba(155,31,232,.28);animation-delay:.3s}
+.bc:nth-child(3){background:rgba(220,20,60,.09);border-color:rgba(220,20,60,.28);animation-delay:.6s}
+.bc:nth-child(4){background:rgba(255,215,0,.09);border-color:rgba(255,215,0,.28);animation-delay:.9s}
+@keyframes bcF { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+.bc-em { font-size:24px; display:block; margin-bottom:5px; }
+.bc-title { font-family:'Cinzel Decorative',cursive; font-size:clamp(8px,2vw,10px); color:#FFD700; letter-spacing:1px; display:block; margin-bottom:3px; }
+.bc-desc { font-size:clamp(9px,2vw,11px); color:rgba(255,230,180,.68); line-height:1.4; }
+
+.footer-line { font-size:clamp(10px,2.5vw,13px); color:rgba(255,215,0,.45); letter-spacing:3px; animation:breathe 4s ease-in-out infinite; }
+
+/* NAV BUTTONS */
+.nav-btn-wrap { position:fixed; bottom:0; left:0; width:100%; z-index:998; display:flex; justify-content:center; gap:10px; padding:14px 16px; background:linear-gradient(to top,rgba(8,0,16,.96) 70%,transparent); }
+.nav-btn {
+  flex:1; max-width:160px; padding:12px 6px;
+  font-family:'Cinzel Decorative',cursive; font-size:clamp(9px,2.5vw,11px); letter-spacing:1px; font-weight:700;
+  border:none; border-radius:50px; cursor:pointer;
+  transition:all .25s; -webkit-appearance:none;
+}
+.nav-btn:active { transform:scale(.94); }
+.nb1 { background:linear-gradient(135deg,#8B0000,#DC143C,#FF6B00); color:#FFE566; box-shadow:0 4px 20px rgba(220,20,60,.4); }
+.nb2 { background:linear-gradient(135deg,#4B0082,#9B1FE8,#FF1493); color:#FFE566; box-shadow:0 4px 20px rgba(155,31,232,.4); }
+.nb3 { background:linear-gradient(135deg,#005050,#00CED1,#ADFF2F); color:#0a0005; box-shadow:0 4px 20px rgba(0,206,209,.4); }
+.nav-btn.active-btn { transform:scale(1.06); box-shadow:0 6px 28px rgba(255,215,0,.5); outline:2px solid rgba(255,215,0,.55); }
+
+/* SPARKS */
+.spwrap { position:fixed; pointer-events:none; z-index:1000; }
+.spk { position:absolute; width:5px;height:5px; border-radius:50%; animation:spkFly .9s ease-out forwards; }
+@keyframes spkFly { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0} }
+
+.pg-label { position:absolute; top:14px; left:50%; transform:translateX(-50%); font-size:9px; letter-spacing:4px; color:rgba(255,215,0,.28); text-transform:uppercase; white-space:nowrap; z-index:2; }
+
+@media(max-width:380px){
+  .cd-wrap{gap:5px}
+  .cdb-inner{padding:9px 10px;min-width:48px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<nav class="dots">
+  <div class="dot on" onclick="goTo(0)"></div>
+  <div class="dot" onclick="goTo(1)"></div>
+  <div class="dot" onclick="goTo(2)"></div>
+</nav>
+
+<!-- PAGE 1 -->
+<section class="pg active" id="pg0">
+  <div class="pg-label">01 / Countdown</div>
+  <div class="ring" style="width:300px;height:300px"></div>
+  <div class="ring r2"></div>
+  <div class="ring r3"></div>
+  <div class="orb" style="width:260px;height:260px;background:#FF6B00;top:5%;left:-8%;animation-delay:0s"></div>
+  <div class="orb" style="width:200px;height:200px;background:#9B1FE8;bottom:8%;right:-6%;animation-delay:5s"></div>
+
+  <div class="p1-tag">✨ Shubh Navratri 2026 ✨</div>
+  <div class="big-name">ANKKU DII</div>
+  <div class="cd-label">🪔 Countdown to Navratri 🪔</div>
+
+  <div class="cd-wrap">
+    <div class="cdb"><div class="cdb-inner"><span class="cd-num" id="d">00</span><span class="cd-unit">Days</span></div></div>
+    <div class="cdb"><div class="cdb-inner"><span class="cd-num" id="h">00</span><span class="cd-unit">Hours</span></div></div>
+    <div class="cdb"><div class="cdb-inner"><span class="cd-num" id="m">00</span><span class="cd-unit">Mins</span></div></div>
+    <div class="cdb"><div class="cdb-inner"><span class="cd-num" id="s">00</span><span class="cd-unit">Secs</span></div></div>
+  </div>
+
+  <div class="celeb" id="celeb">🎉 Navratri Is HERE! Jai Maa Durga! 🎉</div>
+  <div class="date-badge">19 March 2026 • Chaitra Navratri</div>
+
+  <div class="diya-row">
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="pg" id="pg1">
+  <div class="pg-label">02 / Celebration</div>
+  <svg class="mandala" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="238" stroke="#FFD700" stroke-width=".6" stroke-dasharray="8 4" fill="none"/>
+    <circle cx="250" cy="250" r="198" stroke="#FF6B00" stroke-width=".5" stroke-dasharray="4 8" fill="none"/>
+    <circle cx="250" cy="250" r="158" stroke="#DC143C" stroke-width=".5" fill="none"/>
+    <circle cx="250" cy="250" r="118" stroke="#FFD700" stroke-width=".5" stroke-dasharray="2 6" fill="none"/>
+    <circle cx="250" cy="250" r="78"  stroke="#FF6B00" stroke-width=".5" fill="none"/>
+    <line x1="10" y1="250" x2="490" y2="250" stroke="#FFD700" stroke-width=".3"/>
+    <line x1="250" y1="10" x2="250" y2="490" stroke="#FFD700" stroke-width=".3"/>
+    <line x1="80" y1="80" x2="420" y2="420" stroke="#FF6B00" stroke-width=".3"/>
+    <line x1="420" y1="80" x2="80" y2="420" stroke="#FF6B00" stroke-width=".3"/>
+    <polygon points="250,30 295,178 448,178 325,272 370,422 250,328 130,422 175,272 52,178 205,178" fill="none" stroke="#DC143C" stroke-width=".5"/>
+  </svg>
+  <div class="orb" style="width:220px;height:220px;background:#DC143C;top:30%;left:20%;animation-delay:3s"></div>
+
+  <div class="nav-badge">🌸 Jai Maa Durga • Navratri 2026 🌸</div>
+  <div class="wish-title"><span class="l1">Happy</span><span class="l2">Navratri!</span></div>
+  <div class="dear">💛 Dear ANKKU DII 💛</div>
+
+  <div class="orbs-row">
+    <div class="corb" title="Day 1"></div><div class="corb" title="Day 2"></div>
+    <div class="corb" title="Day 3"></div><div class="corb" title="Day 4"></div>
+    <div class="corb" title="Day 5"></div><div class="corb" title="Day 6"></div>
+    <div class="corb" title="Day 7"></div><div class="corb" title="Day 8"></div>
+    <div class="corb" title="Day 9"></div>
+  </div>
+
+  <div class="wish-card">
+    <p>
+      May Goddess Durga bless <span class="hl">ANKKU DII</span> with infinite joy,
+      strength &amp; prosperity on this sacred <span class="hl">Chaitra Navratri 2026</span>. 🌺<br><br>
+      The nine divine forms of Devi shine upon you — bringing courage, wisdom,
+      love, peace, abundance, devotion, power, purity &amp; eternal bliss. 🙏
+    </p>
+  </div>
+
+  <div class="diya-row">
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+    <div class="diya"><div class="flame"></div><div class="diya-bowl"></div></div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="pg" id="pg2">
+  <div class="pg-label">03 / Blessings</div>
+  <div class="orb" style="width:240px;height:240px;background:#FF6B00;bottom:-5%;left:-5%;animation-delay:1s"></div>
+  <div class="orb" style="width:200px;height:200px;background:#9B1FE8;top:-5%;right:-5%;animation-delay:4s"></div>
+
+  <div class="p3-sup">✦ Divine Blessings For ✦</div>
+  <span class="om">ॐ</span>
+
+  <div class="stack-wrap">
+    <span class="stack-txt">ANKKU DII</span>
+  </div>
+
+  <div class="blink-row">
+    <span class="bl">J</span><span class="bl">A</span><span class="bl">I</span>
+    <span class="bl sp">&nbsp;</span>
+    <span class="bl">M</span><span class="bl">A</span><span class="bl">A</span>
+    <span class="bl sp">&nbsp;</span>
+    <span class="bl">D</span><span class="bl">U</span><span class="bl">R</span><span class="bl">G</span><span class="bl">A</span>
+  </div>
+
+  <div class="bless-grid">
+    <div class="bc"><span class="bc-em">🌺</span><span class="bc-title">Love</span><span class="bc-desc">Endless warmth in your life</span></div>
+    <div class="bc"><span class="bc-em">⚡</span><span class="bc-title">Strength</span><span class="bc-desc">Conquer every obstacle</span></div>
+    <div class="bc"><span class="bc-em">🪷</span><span class="bc-title">Peace</span><span class="bc-desc">Calm &amp; serenity always</span></div>
+    <div class="bc"><span class="bc-em">🌟</span><span class="bc-title">Prosperity</span><span class="bc-desc">Abundance in every form</span></div>
+  </div>
+
+  <div class="footer-line">✦ Made with ❤️ for ANKKU DII ✦ 19 March 2026 ✦</div>
+</section>
+
+<!-- FIXED NAV BUTTONS -->
+<div class="nav-btn-wrap">
+  <button class="nav-btn nb1 active-btn" id="btn0" onclick="goTo(0)">🪔 Countdown</button>
+  <button class="nav-btn nb2"            id="btn1" onclick="goTo(1)">🌺 Navratri</button>
+  <button class="nav-btn nb3"            id="btn2" onclick="goTo(2)">✨ Blessings</button>
+</div>
+
+<script>
+// ── All global vars declared at TOP to prevent TDZ errors ──
+var PALETTE = ['#FFD700','#FF6B00','#DC143C','#FF1493','#9B1FE8','#00CED1','#ADFF2F','#FF69B4'];
+var pages  = document.querySelectorAll('.pg');
+var dots   = document.querySelectorAll('.dot');
+var btns   = document.querySelectorAll('.nav-btn');
+var cur    = 0;
+var busy   = false;
+var prevCD = {};
+var canvas = document.getElementById('cv');
+var ctx    = canvas.getContext('2d');
+var W, H, pts;
+
+// ── PAGE NAVIGATION ──
+function goTo(idx) {
+  if (idx === cur || busy) return;
+  busy = true;
+  pages[cur].classList.remove('active');
+  dots[cur].classList.remove('on');
+  btns[cur].classList.remove('active-btn');
+  cur = idx;
+  pages[cur].classList.add('active');
+  dots[cur].classList.add('on');
+  btns[cur].classList.add('active-btn');
+  setTimeout(function(){ busy = false; }, 620);
+}
+
+// ── COUNTDOWN ──
+var TARGET = new Date('2026-03-19T00:00:00');
+
+function pad2(n){ return n < 10 ? '0'+n : ''+n; }
+
+function flipEl(id, val) {
+  var s = pad2(val);
+  if (prevCD[id] === s) return;
+  prevCD[id] = s;
+  var el = document.getElementById(id);
+  el.classList.remove('flip');
+  void el.offsetWidth;
+  el.classList.add('flip');
+  el.textContent = s;
+}
+
+function tick() {
+  var now  = new Date();
+  var diff = TARGET - now;
+  var cdWrap = document.querySelector('.cd-wrap');
+  var celeb  = document.getElementById('celeb');
+  if (diff <= 0) {
+    cdWrap.style.display = 'none';
+    celeb.style.display  = 'block';
+    doBurst(window.innerWidth / 2, window.innerHeight / 2, 22);
+    return;
+  }
+  flipEl('d', Math.floor(diff / 86400000));
+  flipEl('h', Math.floor((diff % 86400000) / 3600000));
+  flipEl('m', Math.floor((diff % 3600000) / 60000));
+  flipEl('s', Math.floor((diff % 60000) / 1000));
+}
+tick();
+setInterval(tick, 1000);
+
+// ── CANVAS PARTICLES ──
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  initPts();
+}
+
+function mkPt() {
+  return {
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 1.8 + 0.4,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: (Math.random() - 0.5) * 0.35,
+    col: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+    a: Math.random() * 0.55 + 0.2,
+    ph: Math.random() * Math.PI * 2,
+    sp: 0.018 + Math.random() * 0.025
+  };
+}
+
+function initPts() {
+  pts = [];
+  var n = Math.min(100, Math.floor(W / 12));
+  for (var i = 0; i < n; i++) pts.push(mkPt());
+}
+
+function drawLoop() {
+  ctx.clearRect(0, 0, W, H);
+  for (var i = 0; i < pts.length; i++) {
+    var p = pts[i];
+    p.x += p.vx; p.y += p.vy; p.ph += p.sp;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    var alpha = p.a * (0.55 + 0.45 * Math.sin(p.ph));
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.col;
+    ctx.shadowBlur  = 7;
+    ctx.shadowColor = p.col;
+    ctx.fill();
+    ctx.restore();
+  }
+  requestAnimationFrame(drawLoop);
+}
+
+window.addEventListener('resize', resize);
+resize();
+drawLoop();
+
+// ── BURST SPARKS ──
+function doBurst(cx, cy, count) {
+  var n = count || 12;
+  var wrap = document.createElement('div');
+  wrap.className = 'spwrap';
+  wrap.style.left = cx + 'px';
+  wrap.style.top  = cy + 'px';
+  document.body.appendChild(wrap);
+  for (var j = 0; j < n; j++) {
+    var spk = document.createElement('div');
+    spk.className = 'spk';
+    var angle = (j / n) * Math.PI * 2;
+    var dist  = 40 + Math.random() * 70;
+    spk.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    spk.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    spk.style.background  = PALETTE[j % PALETTE.length];
+    spk.style.boxShadow   = '0 0 6px ' + PALETTE[j % PALETTE.length];
+    wrap.appendChild(spk);
+  }
+  setTimeout(function(){ if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1000);
+}
+
+// Tap color orbs
+var corbs = document.querySelectorAll('.corb');
+for (var ci = 0; ci < corbs.length; ci++) {
+  (function(el){
+    el.addEventListener('click', function(e){
+      var r = el.getBoundingClientRect();
+      doBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
+    });
+  })(corbs[ci]);
+}
+
+// Tap page 3
+document.getElementById('pg2').addEventListener('click', function(e){
+  doBurst(e.clientX, e.clientY, 14);
+});
+
+// ── SWIPE SUPPORT ──
+var ty = 0;
+document.addEventListener('touchstart', function(e){ ty = e.touches[0].clientY; }, {passive:true});
+document.addEventListener('touchend',   function(e){
+  var dy = ty - e.changedTouches[0].clientY;
+  if (Math.abs(dy) > 55) {
+    if (dy > 0 && cur < pages.length - 1) goTo(cur + 1);
+    else if (dy < 0 && cur > 0)           goTo(cur - 1);
+  }
+}, {passive:true});
+</script>
+</body>
+</html>
